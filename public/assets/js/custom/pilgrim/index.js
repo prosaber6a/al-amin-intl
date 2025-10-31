@@ -558,12 +558,13 @@ var KTPilgrims = (function () {
 
                                 //set message
                                 let message =
-                                    "Group info inserted successfully";
+                                    "Pilgim info inserted successfully";
                                 if (
                                     $("#kt_modal [name=action]").val() ===
                                     "update"
                                 ) {
-                                    message = "Group info updated successfully";
+                                    message =
+                                        "Pilgirm info updated successfully";
                                 }
 
                                 //reset modal form

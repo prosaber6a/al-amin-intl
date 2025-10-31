@@ -23,8 +23,8 @@
                         <div class="row mb-10">
                             <div class="col fv-row">
                                 <label for="agent_id" class="form-label">Agent</label>
-                                <select class="form-select form-select-solid" name="agent_id" data-control="select2"
-                                    data-placeholder="Select an agent" data-allow-clear="true"
+                                <select class="form-select form-select-solid" name="agent_id" id="agent_id"
+                                    data-control="select2" data-placeholder="Select an agent" data-allow-clear="true"
                                     data-dropdown-parent="#kt_modal">
                                     <option selected disabled value="">Select an agent</option>
                                 </select>
@@ -46,16 +46,16 @@
                         <div class="row mb-10">
                             <div class="col fv-row">
                                 <label for="package_id" class="form-label">Package</label>
-                                <select class="form-select form-select-solid" name="package_id" data-control="select2"
-                                    data-placeholder="Select a package" data-allow-clear="true"
+                                <select class="form-select form-select-solid" name="package_id" id="package_id"
+                                    data-control="select2" data-placeholder="Select a package" data-allow-clear="true"
                                     data-dropdown-parent="#kt_modal">
                                     <option selected disabled value="">Select a package</option>
                                 </select>
                             </div>
                             <div class="col fv-row">
                                 <label for="group_id" class="form-label">Group</label>
-                                <select class="form-select form-select-solid" name="group_id" data-control="select2"
-                                    data-placeholder="Select a group" data-allow-clear="true"
+                                <select class="form-select form-select-solid" name="group_id" id="group_id"
+                                    data-control="select2" data-placeholder="Select a group" data-allow-clear="true"
                                     data-dropdown-parent="#kt_modal">
                                     <option selected disabled value="">Select a group</option>
                                 </select>
@@ -92,13 +92,13 @@
 
                                 <div class="mt-3">
                                     <label class="form-check form-check-custom form-check-solid d-inline">
-                                        <input class="form-check-input" type="radio" name="sex" value="male" checked />
+                                        <input class="form-check-input" type="radio" name="sex" value="Male" checked />
                                         <span class="form-check-label">
                                             Male
                                         </span>
                                     </label> &nbsp;&nbsp;
                                     <label class="form-check form-check-custom form-check-solid d-inline">
-                                        <input class="form-check-input" type="radio" name="sex" value="female" />
+                                        <input class="form-check-input" type="radio" name="sex" value="Female" />
                                         <span class="form-check-label">
                                             Female
                                         </span>
@@ -206,15 +206,14 @@
 
                                 <div class="mt-3">
                                     <label class="form-check form-check-custom form-check-solid d-inline">
-                                        <input class="form-check-input" type="radio" name="is_first_time" value="true"
+                                        <input class="form-check-input" type="radio" name="is_first_time" value="1"
                                             checked />
                                         <span class="form-check-label">
                                             Yes
                                         </span>
                                     </label> &nbsp;&nbsp;
                                     <label class="form-check form-check-custom form-check-solid d-inline">
-                                        <input class="form-check-input" type="radio" name="is_first_time"
-                                            value="false" />
+                                        <input class="form-check-input" type="radio" name="is_first_time" value="0" />
                                         <span class="form-check-label">
                                             No
                                         </span>
@@ -229,15 +228,13 @@
                             </div>
                         </div>
 
-                        <div class="mb-10 fv-row">
-                            <label for="remarks" class="form-label">Remark</label>
-                            <textarea name="remarks" class="form-control form-control-solid"
-                                placeholder="Remark"></textarea>
-                        </div>
-
-
-
                     </fieldset>
+
+                    <div class="mb-10 fv-row">
+                        <label for="remarks" class="form-label">Remark</label>
+                        <textarea name="remarks" class="form-control form-control-solid"
+                            placeholder="Remark"></textarea>
+                    </div>
 
 
 

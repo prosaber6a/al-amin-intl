@@ -37,7 +37,7 @@ return new class extends Migration
             $table->date('registration_date')->nullable();
             $table->string('mahrem_name')->nullable(); // For female pilgrims
             $table->string('mahrem_relation')->nullable(); // Relation (Father, Husband, etc.)
-            $table->boolean('is_first_time')->default(true); // First time performing Hajj
+            $table->boolean('is_first_time')->nullable(); // First time performing Hajj
             $table->string('medical_certificate_no')->nullable(); // Health clearance reference
             $table->text('remarks')->nullable();
 

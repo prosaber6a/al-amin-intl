@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PilgrimRequest;
 use App\Models\Agent;
 use App\Models\Group;
 use App\Models\Package;
@@ -73,9 +74,126 @@ class PilgrimController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(PilgrimRequest $request)
     {
-        //
+        // Validation
+        $validated = $request->validated();
+        // get id
+        $id = intval($validated['id']);
+        //init image name
+        $image_name = '';
+        // set update or insert
+        if ($validated['action'] === 'update' && $id > 0) {
+            $pilgrim = Pilgrim::find($id);
+            // set old image name
+            // $image_name = $agent->photo;
+
+            /*if ($request->hasFile('photo')) {
+                // delete old image
+                if (Storage::exists('uploads/agents/' . $image_name)) {
+                    try {
+                        Storage::delete('uploads/users/' . $image_name);
+                    } catch (\Exception $exception) {
+                        // Log file delete error
+                        Log::error('Agent image delete error: ' . $exception->getMessage());
+                        return response()->json(['error' => 'An unexpected error occured while deleteing old image'], 500);
+                    }
+                }
+
+
+                // store new image
+                $store = $this::store_image($request->file('photo'));
+                if (!$store['status']) {
+                    return response()->json(['error' => 'An unexpected error occured while uploading new image'], 500);
+                }
+
+                //set image name
+                $image_name = $store['name'];
+            }*/
+        } else {
+            $pilgrim = new Pilgrim();
+            /*if ($request->hasFile('photo')) {
+                $store = $this::store_image($request->file('photo'));
+                if (!$store['status']) {
+                    return response()->json(['error' => 'An unexpected error occured while uploading new image'], 400);
+                }
+
+                //set image name
+                $image_name = $store['name'];
+            }*/
+        }
+
+
+        // set value
+        if (!empty($validated['agent_id'])) {
+            $pilgrim->agent_id = $validated['agent_id'];
+        }
+
+        if (!empty($validated['group_id'])) {
+            $pilgrim->group_id = $validated['group_id'];
+        }
+
+        if (!empty($validated['package_id'])) {
+            $pilgrim->package_id = $validated['package_id'];
+        }
+
+
+        $pilgrim->type = $validated['type'];
+        $pilgrim->given_name = $validated['given_name'];
+        $pilgrim->sure_name = $validated['sure_name'];
+        $pilgrim->dob = date('Y-m-d', strtotime($validated['dob']));
+        $pilgrim->sex = $validated['sex'];
+        if (!empty($validated['place_of_birth'])) {
+            $pilgrim->place_of_birth = $validated['place_of_birth'];
+        }
+        $pilgrim->passport_no = $validated['passport_no'];
+        $pilgrim->p_issue_date = date('Y-m-d', strtotime($validated['p_issue_date']));
+        $pilgrim->p_expiry_date = date('Y-m-d', strtotime($validated['p_expiry_date']));
+        $pilgrim->mobile = $validated['mobile'];
+        if (!empty($validated['email'])) {
+            $pilgrim->email = $validated['email'];
+        }
+        if (!empty($validated['address'])) {
+            $pilgrim->address = $validated['address'];
+        }
+        // $pilgrim->files = $validated[''];
+        if ($validated['type'] === 'Hajj') {
+            if (!empty($validated['pre_registration_no'])) {
+                $pilgrim->pre_registration_no = $validated['pre_registration_no'];
+            }
+            if (!empty($validated['mofa_no'])) {
+                $pilgrim->mofa_no = $validated['mofa_no'];
+            }
+            if (!empty($validated['registration_status'])) {
+                $pilgrim->registration_status = $validated['registration_status'];
+            }
+            if (!empty($validated['registration_date'])) {
+                $pilgrim->registration_date = date('Y-m-d', strtotime($validated['registration_date']));
+            }
+            if (!empty($validated['mahrem_name'])) {
+                $pilgrim->mahrem_name = $validated['mahrem_name'];
+            }
+            if (!empty($validated['mahrem_relation'])) {
+                $pilgrim->mahrem_relation = $validated['mahrem_relation'];
+            }
+            $pilgrim->is_first_time = $validated['is_first_time'] ?? true;
+            if (!empty($validated['medical_certificate_no'])) {
+                $pilgrim->medical_certificate_no = $validated['medical_certificate_no'];
+            }
+        }
+        $pilgrim->remarks = $validated['remarks'];
+
+
+        try {
+            $pilgrim->save();
+        } catch (\Exception $exception) {
+            // log file save error
+            Log::error('Pilgrim save error: ' . $exception->getMessage());
+            // return response
+            return response()->json(['error' => 'An unexpected error occured while inserting data'], 500);
+        }
+
+        return response()->json(['success' => 'success'], 200);
     }
 
     /**
